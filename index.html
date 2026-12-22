@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen: Minecraft launcher with a built-in client</title>
+<meta name="description" content="Free launcher for Minecraft: Java Edition on Windows. Minimap, Twitch chat, zoom, more FPS and other mods are already built in.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111729">
+<meta property="og:title" content="Lumen">
+<meta property="og:description" content="Launcher and client in one. Free for Windows.">
+<meta property="og:image" content="https://zonixs123.github.io/lumen-releases/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="de" href="de.html">
+<link rel="icon" href="bilder/lumen.png">
+<link rel="preload" href="schrift/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>
+  // Somebody who chose German gets German next time.
+  try { if (document.documentElement.lang === 'en' && localStorage.getItem('lumen-lang') === 'de') location.replace('de.html' + location.hash); } catch {}
+  window.T = {"imprint": "Legal notice", "privacy": "Privacy", "other": "What changed is on the release page.", "river": "River", "plains": "Plains", "hills": "Hills", "dirs": "NESW", "chat": [["blockfan", "hi chat!"], ["mira", "what is that round map?"], ["mod_jonas", "the minimap, it is in the HUD tab"], ["tess", "walk over to the river"], ["redstone_ray", "turn gamma on for a second"], ["mira", "whoa, ores"], ["pixelpaul", "you can drag the chat around"], ["tess", "one more hill, then bed"]]};
+</script>
+<script src="einstellungen.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+
+<div class="hero" id="hero">
+  <canvas id="welt" aria-hidden="true"></canvas>
+  <header>
+    <a class="marke" href="#hero"><img src="bilder/lumen.png" alt="" width="34" height="34"><span>Lumen</span></a>
+    <nav aria-label="Page">
+      <a href="#probe">Try it</a>
+      <a href="#mods">Mods</a>
+      <a href="#installieren">Install</a>
+      <a href="#fragen">Questions</a>
+    </nav>
+    <div class="sprachen" role="group" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" data-sprache="en" aria-current="true">English</a>
+      <a href="de.html" lang="de" hreflang="de" data-sprache="de">Deutsch</a>
+    </div>
+  </header>
+  <div class="ansage" id="ansage">
+    <h1>Start Minecraft. 68&nbsp;mods are already inside.</h1>
+    <p>Lumen is a free launcher for Minecraft: Java Edition. In the game, press Right Shift and switch on what you need.</p>
+    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Download Lumen <span data-version>1.18.0</span></a>
+    <small>For Windows 10 and 11, <span data-groesse>6 MB</span></small>
+  </div>
+  <p class="tipp" id="tipp">Click the landscape to place a lamp.</p>
+</div>
+
+<main id="inhalt">
+  <section id="probe">
+    <div class="kopf"><h2>Try it right here</h2><p>A small world, rebuilt for this page. Walk with W A S D, drag the displays wherever you like and flip the switches. It works the same way in the game.</p></div>
+    <div class="spiel">
+      <div class="buehne" id="buehne" tabindex="0" role="group" aria-label="Small demo world. Walk with W, A, S and D.">
+        <canvas id="szene" aria-hidden="true"></canvas>
+        <div class="hud koord" data-hud="koord"><span>X <b data-x></b></span><span>Y <b data-y></b></span><span>Z <b data-z></b></span><span data-biom></span></div>
+        <div class="hud fps" data-hud="fps"><span><b data-fps>0</b> FPS</span><span><b data-cps>0</b> CPS</span></div>
+        <canvas class="hud karte" data-hud="karte" width="264" height="264"></canvas>
+        <div class="hud tasten" data-hud="tasten"><i data-k="w">W</i><i data-k="a">A</i><i data-k="s">S</i><i data-k="d">D</i></div>
+        <div class="hud chat" data-hud="chat"></div>
+      </div>
+      <div class="schalter">
+        <button role="switch" aria-checked="true" data-an="karte">Minimap</button>
+        <button role="switch" aria-checked="true" data-an="tasten">Keystrokes</button>
+        <button role="switch" aria-checked="true" data-an="koord">Coordinates</button>
+        <button role="switch" aria-checked="true" data-an="chat">Twitch chat</button>
+        <button role="switch" aria-checked="false" data-an="fps">FPS and CPS</button>
+        <button role="switch" aria-checked="false" data-an="gamma">Gamma</button>
+        <button role="switch" aria-checked="false" data-an="regen">Rain</button>
+        <button role="switch" aria-checked="true" data-an="rand">Block outline</button>
+        <div class="farben" role="group" aria-label="Outline colour" id="farben"></div>
+        <p class="zoomtipp">Hold <kbd>C</kbd> to zoom</p>
+        <p class="tipptipp">On a phone, tap the W A S D keys in the picture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mods">
+    <div class="kopf"><h2>Everything in the menu</h2><p>Every mod has a switch and its own settings. Nothing to download, nothing to hunt for.</p></div>
+    <div class="mods">
+      <div class="gruppen" role="tablist" aria-label="Categories">
+        <button role="tab" id="t-hud" aria-controls="l-hud">HUD <span>21</span></button>
+        <button role="tab" id="t-visuals" aria-controls="l-visuals">Graphics <span>15</span></button>
+        <button role="tab" id="t-combat" aria-controls="l-combat">Combat <span>6</span></button>
+        <button role="tab" id="t-comfort" aria-controls="l-comfort">Comfort <span>9</span></button>
+        <button role="tab" id="t-server" aria-controls="l-server">Online <span>4</span></button>
+        <button role="tab" id="t-performance" aria-controls="l-performance">Performance <span>13</span></button>
+      </div>
+      <ul class="liste" id="l-hud" role="tabpanel" aria-labelledby="t-hud">
+        <li><b>FPS Display</b><span>Frames per second</span></li>
+        <li><b>Ping Display</b><span>Your connection to the server in ms</span></li>
+        <li><b>CPS Display</b><span>Clicks per second, left and right</span></li>
+        <li><b>Memory HUD</b><span>How much memory the game uses</span></li>
+        <li><b>Frametime Graph</b><span>Shows stutters as a curve</span></li>
+        <li><b>Keystrokes</b><span>W A S D and mouse buttons on screen</span></li>
+        <li><b>Armor HUD</b><span>Armour with what is left of it</span></li>
+        <li><b>Durability Warning</b><span>Warns before something breaks</span></li>
+        <li><b>Potion HUD</b><span>Active effects with time left</span></li>
+        <li><b>Saturation</b><span>The hidden reserve on the hunger bar</span></li>
+        <li><b>Totem Counter</b><span>How many totems you have left</span></li>
+        <li><b>Reach Display</b><span>Distance to your target</span></li>
+        <li><b>Combo Counter</b><span>Hits in a row</span></li>
+        <li><b>Crosshair Info</b><span>Name and health of your target</span></li>
+        <li><b>Coordinates</b><span>X, Y, Z and biome</span></li>
+        <li><b>Minimap</b><span>Map of your surroundings with waypoints</span></li>
+        <li><b>Twitch chat</b><span>Your Twitch chat in the game</span></li>
+        <li><b>Spotify Display</b><span>Shows what is playing on Spotify</span></li>
+        <li><b>Scoreboard</b><span>Change its size, place and look</span></li>
+        <li><b>Boss Bar</b><span>Move, resize or hide it</span></li>
+        <li><b>Action Bar</b><span>Change the messages above the hotbar</span></li>
+      </ul>
+      <ul class="liste" id="l-visuals" role="tabpanel" aria-labelledby="t-visuals">
+        <li><b>Custom Sky</b><span>Another sky for the overworld</span></li>
+        <li><b>Time Changer</b><span>Day or night, only for you</span></li>
+        <li><b>Weather Changer</b><span>Sun, rain or thunder, only for you</span></li>
+        <li><b>No Fog</b><span>See further without fog</span></li>
+        <li><b>Gamma</b><span>Bright caves and nights</span></li>
+        <li><b>No Darkness</b><span>The Warden does not darken your picture</span></li>
+        <li><b>Block outline</b><span>Colour and thickness of the frame around blocks</span></li>
+        <li><b>Item Physics</b><span>Items tumble and come to rest flat</span></li>
+        <li><b>Arrow Trail</b><span>Particles follow your arrows</span></li>
+        <li><b>Hide Armor</b><span>Make armour invisible</span></li>
+        <li><b>Low Fire</b><span>Flames cover less of the screen</span></li>
+        <li><b>Clear Glass</b><span>Glass without streaks</span></li>
+        <li><b>Colour Saturation</b><span>A more or less colourful world</span></li>
+        <li><b>Motion Blur</b><span>Soft trails when things move</span></li>
+        <li><b>Menu Blur</b><span>Slightly blurred game behind the menu</span></li>
+      </ul>
+      <ul class="liste" id="l-combat" role="tabpanel" aria-labelledby="t-combat">
+        <li><b>Custom Crosshair</b><span>Choose shape, size and colour</span></li>
+        <li><b>Hit Color</b><span>Whoever you hit lights up in your colour</span></li>
+        <li><b>Hit Sound</b><span>Your own sound for every hit</span></li>
+        <li><b>Damage Tint</b><span>The screen edge glows when you are hurt</span></li>
+        <li><b>No Hurtcam</b><span>No shaking when you are hit</span></li>
+        <li><b>Auto GG</b><span>Writes &quot;gg&quot; after a win</span></li>
+      </ul>
+      <ul class="liste" id="l-comfort" role="tabpanel" aria-labelledby="t-comfort">
+        <li><b>Zoom</b><span>Zoom in like with a spyglass</span></li>
+        <li><b>Freelook</b><span>Look around without turning</span></li>
+        <li><b>Screenshot Manager</b><span>Look at and manage your pictures</span></li>
+        <li><b>Instant Replay</b><span>Saves the last seconds as a video</span></li>
+        <li><b>Waypoints</b><span>Mark places and find them again</span></li>
+        <li><b>Inventory Search</b><span>Search field in chests and inventory</span></li>
+        <li><b>Shulker Preview</b><span>Look into shulker boxes without opening them</span></li>
+        <li><b>Chat Timestamps</b><span>The time in front of every chat message</span></li>
+        <li><b>Custom Main Menu</b><span>Title screen in the Lumen look</span></li>
+      </ul>
+      <ul class="liste" id="l-server" role="tabpanel" aria-labelledby="t-server">
+        <li><b>Friends</b><span>Who is online, and join them</span></li>
+        <li><b>Server List in Pause Menu</b><span>Change servers without leaving first</span></li>
+        <li><b>Auto Reconnect</b><span>Connects again after a drop</span></li>
+        <li><b>Server Profiles</b><span>Own settings for each server</span></li>
+      </ul>
+      <ul class="liste" id="l-performance" role="tabpanel" aria-labelledby="t-performance">
+        <li><b>FPS Booster</b><span>Set the graphics in six steps</span></li>
+        <li><b>Lumix</b><span>Lumen&#x27;s engine for more FPS</span></li>
+        <li><b>Automatic Profile</b><span>Measures your PC and sets up Lumix</span></li>
+        <li><b>Block Entity Distance</b><span>Chests and signs only nearby</span></li>
+        <li><b>Distant Mob Details</b><span>Less detail on distant mobs</span></li>
+        <li><b>Cosmetics by Distance</b><span>Fewer cosmetics far away</span></li>
+        <li><b>Particle Limiter</b><span>Fewer particles on screen</span></li>
+        <li><b>Particle Cap</b><span>A limit for each kind of particle</span></li>
+        <li><b>Animation Settings</b><span>Stop water, lava and fire</span></li>
+        <li><b>Chunk Updates</b><span>How fast new areas are built</span></li>
+        <li><b>Texture Limit</b><span>Makes huge textures smaller</span></li>
+        <li><b>HUD Cache</b><span>Displays cost fewer FPS</span></li>
+        <li><b>Lean Start</b><span>Loads only what you use</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="paar" id="cosmetics">
+    <div class="figur">
+      <canvas id="figur" tabindex="0" role="img" aria-label="Figure with wings and cape. Drag or use the arrow keys to turn it."></canvas>
+    </div>
+    <div>
+      <h2>Cosmetics and emotes</h2>
+      <p>Wings, capes, bandanas and cats for your shoulder, plus 13 emotes for your own emote wheel. Turn the figure and try the wings on.</p>
+      <h3 id="fl">Wings</h3>
+      <div class="auswahl" id="fluegel" role="group" aria-labelledby="fl"></div>
+      <h3 id="em">Emotes</h3>
+      <div class="auswahl" id="emotes" role="group" aria-labelledby="em">
+        <button data-emote="wave">Wave</button><button data-emote="clap">Clap</button><button data-emote="dab">Dab</button><button data-emote="jacks">Star jumps</button>
+      </div>
+      <p class="leise">Everything is free in the test version. For now only you see your cosmetics. Other Lumen players will see them once Lumen Online starts.</p>
+    </div>
+  </section>
+
+  <section class="paar andersrum">
+    <div class="profile" aria-hidden="true">
+      <div class="profil an"><i class="bild gras"></i><span><b>Survival with friends</b>26.3, Lumen Client</span><em>Play</em></div>
+      <div class="profil"><i class="bild stein"></i><span><b>Building</b>26.4, Lumen Client</span></div>
+      <div class="profil"><i class="bild holz"></i><span><b>Old modpack</b>1.20.1, Forge</span></div>
+    </div>
+    <div>
+      <h2>The launcher</h2>
+      <p>Make a profile for every world or server, each with its own Minecraft version, mods and game folder.</p>
+      <p>Install more mods, modpacks, shaders and resource packs straight from Modrinth. Lumen adds missing parts and updates everything with one click.</p>
+      <p>When there is a new version of Lumen, the launcher asks before it installs it.</p>
+    </div>
+  </section>
+
+  <section id="installieren" class="installieren">
+    <h2>Install</h2>
+    <ol>
+      <li><h3>Download the setup file</h3><p>It is on GitHub and about <span data-groesse>6 MB</span>. Lumen later downloads Minecraft itself directly from Mojang.</p></li>
+      <li><h3>Run it</h3><p>Windows may say “Windows protected your PC”. Click “More info”, then “Run anyway”. The reason is <a href="#warnung">under Questions</a>.</p></li>
+      <li><h3>Sign in and play</h3><p>Sign in with the Microsoft account that owns Minecraft. Create a “Lumen Client” profile and click “Play”.</p></li>
+    </ol>
+    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Download Lumen <span data-version>1.18.0</span></a>
+    <p class="leise">You need Windows 10 or 11 and Minecraft: Java Edition. The launcher also starts older Minecraft versions; the Lumen menu is available for 26.4, 26.3 and 1.21.11.</p>
+  </section>
+
+  <section id="neu" class="neben">
+    <h2>New in <span data-version>1.18.0</span></h2>
+    <div>
+      <ul id="neuerungen">
+        <li>Lumen tells you about new versions and installs them with one click</li>
+        <li>Block outline in your own colour and thickness</li>
+        <li>Twitch chat in the game</li>
+        <li>Minimap</li>
+        <li>High five, group dance and Mexican wave</li>
+        <li>An emote wheel you fill yourself</li>
+      </ul>
+      <p><a id="alle" href="https://github.com/Zonixs123/lumen-releases/releases">See all versions</a></p>
+    </div>
+  </section>
+
+  <section id="fragen" class="neben">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Does Lumen cost anything?</summary><p>No. The Lumen+ extras are free during the beta too. You need to own Minecraft: Java Edition yourself.</p></details>
+      <details id="warnung"><summary>Why does Windows warn about the file?</summary><p>Windows warns about programs without a paid certificate that few people have downloaded so far. Lumen does not have one. Only get the file from this page or directly from GitHub, so you know where it comes from.</p></details>
+      <details><summary>Can Lumen see my password?</summary><p>No. You sign in on Microsoft’s page in your own browser. Lumen only receives access to Minecraft and keeps it in the Windows Credential Manager.</p></details>
+      <details><summary>May I use Lumen on every server?</summary><p>Every server decides that itself. Freelook, the minimap’s cave view and dots for players and mobs are forbidden on some servers. Read the rules and leave such mods off when in doubt.</p></details>
+      <details><summary>How do I get updates?</summary><p>The launcher checks by itself and then asks you. You can also click “Check for updates” in Settings under “About”.</p></details>
+      <details><summary>What does this website store about me?</summary><p>It sets no cookies and does not count visitors. Your browser remembers the language you picked; that never leaves your device. To show the newest version, your browser asks GitHub, which sees your IP address, just as when you download.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="links"></p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
+</footer>
+<script src="seite.js"></script>
+<script src="welt.js"></script>
+<script src="cosmetics.js"></script>
+</body>
+</html>
