@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumen: Minecraft-Launcher mit eingebautem Client</title>
-<meta name="description" content="Kostenloser Launcher für Minecraft: Java Edition auf Windows. Minimap, Twitch-Chat, Zoom, mehr FPS und andere Mods sind schon eingebaut.">
+<meta name="description" content="Kostenloser Launcher für Minecraft: Java Edition auf Windows. Minimap, Twitch-Chat, Zoom oder mehr FPS schaltest du an, wenn du sie willst.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111729">
 <meta property="og:title" content="Lumen">
 <meta property="og:description" content="Launcher und Client in einem. Kostenlos für Windows.">
-<meta property="og:image" content="https://zonixs123.github.io/lumen-releases/bilder/vorschau.jpg">
+<meta property="og:image" content="https://zonixs123.github.io/lumen-releases/bilder/vorschau2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="de" href="de.html">
@@ -19,7 +19,7 @@
 <script>
   // Somebody who chose German gets German next time.
   try { if (document.documentElement.lang === 'en' && localStorage.getItem('lumen-lang') === 'de') location.replace('de.html' + location.hash); } catch {}
-  window.T = {"imprint": "Impressum", "privacy": "Datenschutz", "other": "Was sich geändert hat, steht auf der Release-Seite.", "river": "Fluss", "plains": "Ebene", "hills": "Hügel", "dirs": "NOSW", "chat": [["blockfan", "Hallo Chat!"], ["mira", "Was ist das für eine runde Karte?"], ["mod_jonas", "Die Minimap, ist im HUD-Reiter"], ["tess", "Lauf mal rüber zum Fluss"], ["redstone_ray", "Mach mal kurz Gamma an"], ["mira", "Oha, Erze"], ["pixelpaul", "Den Chat kannst du verschieben"], ["tess", "Noch ein Hügel, dann ins Bett"]]};
+  window.T = {"imprint": "Impressum", "privacy": "Datenschutz", "river": "Fluss", "plains": "Ebene", "hills": "Hügel", "dirs": "NOSW", "chat": [["blockfan", "Hallo Chat!"], ["mira", "Was ist das für eine runde Karte?"], ["mod_jonas", "Die Minimap, ist im HUD-Reiter"], ["tess", "Lauf mal rüber zum Fluss"], ["redstone_ray", "Mach mal kurz Gamma an"], ["mira", "Oha, Erze"], ["pixelpaul", "Den Chat kannst du verschieben"], ["tess", "Noch ein Hügel, dann ins Bett"]]};
 </script>
 <script src="einstellungen.js"></script>
 </head>
@@ -32,8 +32,9 @@
     <a class="marke" href="#hero"><img src="bilder/lumen.png" alt="" width="34" height="34"><span>Lumen</span></a>
     <nav aria-label="Seite">
       <a href="#probe">Ausprobieren</a>
-      <a href="#mods">Mods</a>
+      <a href="#mods">Funktionen</a>
       <a href="#installieren">Installieren</a>
+      <a href="#neu">Versionen</a>
       <a href="#fragen">Fragen</a>
     </nav>
     <div class="sprachen" role="group" aria-label="Sprache">
@@ -42,10 +43,10 @@
     </div>
   </header>
   <div class="ansage" id="ansage">
-    <h1>Minecraft starten, 68&nbsp;Mods sind schon drin.</h1>
-    <p>Lumen ist ein kostenloser Launcher für Minecraft: Java Edition. Im Spiel drückst du Rechts-Shift und schaltest an, was du brauchst.</p>
-    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.18.0</span> herunterladen</a>
-    <small>Für Windows 10 und 11, <span data-groesse>6 MB</span></small>
+    <h1>Minecraft mit den Extras, die du willst.</h1>
+    <p>Lumen ist ein kostenloser Launcher für Minecraft: Java Edition. Im Spiel drückst du Rechts-Shift und schaltest an, was dir gefällt. Minecraft ohne alles oder mit deinen eigenen Mods geht auch.</p>
+    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.20.6</span> herunterladen</a>
+    <small>Für Windows 10 und 11, <span data-groesse>8 MB</span></small>
   </div>
   <p class="tipp" id="tipp">Klick in die Landschaft und setz eine Lampe.</p>
 </div>
@@ -79,15 +80,15 @@
   </section>
 
   <section id="mods">
-    <div class="kopf"><h2>Alles, was im Menü steckt</h2><p>Jede Mod hat einen Schalter und eigene Einstellungen. Du musst nichts herunterladen und nichts zusammensuchen.</p></div>
+    <div class="kopf"><h2>Was du anschalten kannst</h2><p>Nichts davon musst du benutzen. Jede Funktion hat einen eigenen Schalter und eigene Einstellungen, damit dein Spiel so aussieht, wie du es willst.</p></div>
     <div class="mods">
       <div class="gruppen" role="tablist" aria-label="Kategorien">
-        <button role="tab" id="t-hud" aria-controls="l-hud">HUD <span>21</span></button>
-        <button role="tab" id="t-visuals" aria-controls="l-visuals">Grafik &amp; Welt <span>15</span></button>
-        <button role="tab" id="t-combat" aria-controls="l-combat">Kampf <span>6</span></button>
-        <button role="tab" id="t-comfort" aria-controls="l-comfort">Komfort <span>9</span></button>
-        <button role="tab" id="t-server" aria-controls="l-server">Online <span>4</span></button>
-        <button role="tab" id="t-performance" aria-controls="l-performance">Leistung <span>13</span></button>
+        <button role="tab" id="t-hud" aria-controls="l-hud">HUD</button>
+        <button role="tab" id="t-visuals" aria-controls="l-visuals">Grafik &amp; Welt</button>
+        <button role="tab" id="t-combat" aria-controls="l-combat">Kampf</button>
+        <button role="tab" id="t-comfort" aria-controls="l-comfort">Komfort</button>
+        <button role="tab" id="t-server" aria-controls="l-server">Online</button>
+        <button role="tab" id="t-performance" aria-controls="l-performance">Leistung</button>
       </div>
       <ul class="liste" id="l-hud" role="tabpanel" aria-labelledby="t-hud">
         <li><b>FPS-Anzeige</b><span>Bilder pro Sekunde</span></li>
@@ -105,6 +106,8 @@
         <li><b>Combo-Zähler</b><span>Treffer in Folge</span></li>
         <li><b>Ziel-Info</b><span>Name und Leben deines Ziels</span></li>
         <li><b>Koordinaten</b><span>X, Y, Z und Biom</span></li>
+        <li><b>Tageszähler</b><span>Wie viele Tage in der Welt vergangen sind</span></li>
+        <li><b>Stoppuhr &amp; Timer</b><span>Stoppuhr und Countdown</span></li>
         <li><b>Minimap</b><span>Karte der Umgebung mit Wegpunkten</span></li>
         <li><b>Twitch-Chat</b><span>Dein Twitch-Chat im Spiel</span></li>
         <li><b>Spotify-Anzeige</b><span>Zeigt, was gerade auf Spotify läuft</span></li>
@@ -121,8 +124,10 @@
         <li><b>Keine Dunkelheit</b><span>Der Warden macht dein Bild nicht dunkel</span></li>
         <li><b>Blockumrandung</b><span>Farbe und Dicke des Rahmens um Blöcke</span></li>
         <li><b>Item Physics</b><span>Items trudeln und bleiben flach liegen</span></li>
+        <li><b>Item Size</b><span>Kleinere oder größere Items in der Hand</span></li>
         <li><b>Arrow Trail</b><span>Partikel folgen deinen Pfeilen</span></li>
         <li><b>Rüstung ausblenden</b><span>Rüstung unsichtbar machen</span></li>
+        <li><b>Lichtlevel</b><span>Zeigt, wo Monster spawnen können</span></li>
         <li><b>Niedriges Feuer</b><span>Flammen verdecken weniger vom Bild</span></li>
         <li><b>Klares Glas</b><span>Glas ohne Streifen</span></li>
         <li><b>Farbsättigung</b><span>Buntere oder grauere Welt</span></li>
@@ -143,9 +148,11 @@
         <li><b>Screenshot-Manager</b><span>Deine Bilder ansehen und verwalten</span></li>
         <li><b>Instant Replay</b><span>Speichert die letzten Sekunden als Video</span></li>
         <li><b>Wegpunkte</b><span>Orte markieren und wiederfinden</span></li>
+        <li><b>Todes-Info</b><span>Zeigt, wo und wie du gestorben bist</span></li>
         <li><b>Inventar-Suche</b><span>Suchfeld in Kisten und Inventar</span></li>
         <li><b>Shulker-Vorschau</b><span>In Shulkerkisten schauen, ohne sie zu öffnen</span></li>
         <li><b>Chat-Zeitstempel</b><span>Uhrzeit vor jeder Chatnachricht</span></li>
+        <li><b>Stream-Zähler</b><span>Tode, Kills und mehr als Textdateien für OBS</span></li>
         <li><b>Eigenes Hauptmenü</b><span>Titelbildschirm im Lumen-Look</span></li>
       </ul>
       <ul class="liste" id="l-server" role="tabpanel" aria-labelledby="t-server">
@@ -158,8 +165,13 @@
         <li><b>FPS Booster</b><span>Grafik in sechs Stufen einstellen</span></li>
         <li><b>Lumix</b><span>Lumens Motor für mehr FPS</span></li>
         <li><b>Automatisches Profil</b><span>Misst deinen PC und stellt Lumix ein</span></li>
+        <li><b>Welt-Auflösung</b><span>Weniger Bildpunkte, wenn die FPS fehlen</span></li>
+        <li><b>Schwacher Prozessor</b><span>Mehr Ruhe für Prozessoren mit 2 bis 4 Threads</span></li>
         <li><b>Block-Entity-Sichtweite</b><span>Kisten und Schilder nur in der Nähe</span></li>
         <li><b>Entfernte Mobs vereinfachen</b><span>Weniger Details an fernen Mobs</span></li>
+        <li><b>Tier-Gedränge</b><span>Volle Tierfarmen kosten weniger</span></li>
+        <li><b>Items am Boden</b><span>Item-Haufen am Boden kosten weniger</span></li>
+        <li><b>Kleine Effekte</b><span>Flammen und Tropfen nur in der Nähe</span></li>
         <li><b>Cosmetics nach Entfernung</b><span>Weniger Cosmetics in der Ferne</span></li>
         <li><b>Partikel-Limit</b><span>Weniger Partikel auf dem Bild</span></li>
         <li><b>Partikel-Obergrenze</b><span>Obergrenze pro Partikelart</span></li>
@@ -206,26 +218,98 @@
   <section id="installieren" class="installieren">
     <h2>Installieren</h2>
     <ol>
-      <li><h3>Setup-Datei laden</h3><p>Sie liegt auf GitHub und ist ungefähr <span data-groesse>6 MB</span> groß. Minecraft selbst lädt Lumen später direkt von Mojang.</p></li>
+      <li><h3>Setup-Datei laden</h3><p>Sie liegt auf GitHub und ist ungefähr <span data-groesse>8 MB</span> groß. Minecraft selbst lädt Lumen später direkt von Mojang.</p></li>
       <li><h3>Starten</h3><p>Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“. Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Warum das so ist, steht <a href="#warnung">bei den Fragen</a>.</p></li>
       <li><h3>Anmelden und spielen</h3><p>Melde dich mit dem Microsoft-Konto an, dem Minecraft gehört. Leg ein Profil vom Typ „Lumen Client“ an und klick auf „Spielen“.</p></li>
     </ol>
-    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.18.0</span> herunterladen</a>
-    <p class="leise">Du brauchst Windows 10 oder 11 und Minecraft: Java Edition. Der Launcher startet auch ältere Minecraft-Versionen, das Lumen-Menü gibt es für 26.4, 26.3 und 1.21.11.</p>
+    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.20.6</span> herunterladen</a>
+    <p class="leise">Du brauchst Windows 10 oder 11 und Minecraft: Java Edition. Der Launcher startet auch ältere Minecraft-Versionen, das Lumen-Menü gibt es für 26.4, 26.3, 26.2, 26.1, 1.21.11, 1.20.1 und 1.19.4.</p>
   </section>
 
   <section id="neu" class="neben">
-    <h2>Neu in <span data-version>1.18.0</span></h2>
-    <div>
-      <ul id="neuerungen">
-        <li>Lumen meldet neue Versionen und installiert sie auf Klick</li>
-        <li>Blockumrandung mit eigener Farbe und Dicke</li>
-        <li>Twitch-Chat im Spiel</li>
-        <li>Minimap</li>
-        <li>High Five, Gruppentanz und La Ola</li>
-        <li>Emote-Rad zum Selbstbelegen</li>
-      </ul>
-      <p><a id="alle" href="https://github.com/Zonixs123/lumen-releases/releases">Alle Versionen ansehen</a></p>
+    <div><h2>Versionsverlauf</h2><p class="leise">Was sich seit 1.18.0 geändert hat, das Neueste zuerst.</p><p><a id="alle" href="https://github.com/Zonixs123/lumen-releases/releases">Alle Downloads auf GitHub</a></p></div>
+    <div id="verlauf">
+      <details data-v="1.20.6" open><summary><b>1.20.6</b> <span>Item Size</span> <time></time></summary>
+        <ul>
+          <li>Neu im Spiel: Item Size zeichnet die Items in deiner Hand kleiner, damit sie weniger vom Bild verdecken</li>
+          <li>Jedes einzelne Item kann eine eigene Größe haben, von 10 bis 400 Prozent</li>
+          <li>Ein Klick macht alle Items klein, normal oder groß</li>
+        </ul></details>
+      <details data-v="1.20.5"><summary><b>1.20.5</b> <span>Fehler und Abstürze behoben</span> <time></time></summary>
+        <ul>
+          <li>Alle Minecraft-Versionen auf Fehler geprüft, mit einem neuen automatischen Test im echten Spiel</li>
+          <li>Abstürze behoben: No Fog auf 1.21.11 und World Resolution auf 26.3</li>
+          <li>Ist eine Einstellungsdatei beschädigt, nimmt Lumen die letzte gute Kopie</li>
+          <li>Ein Fehler in einer Anzeige beendet nicht mehr das ganze Spiel</li>
+          <li>Anzeigen suchen sich beim ersten Einschalten einen freien Platz</li>
+          <li>Bis 1.21.11 vergrößert der Zoom nicht mehr die Hand</li>
+        </ul></details>
+      <details data-v="1.20.4"><summary><b>1.20.4</b> <span>Lumix für 1.20.1 und 1.19.4</span> <time></time></summary>
+        <ul>
+          <li>Lumix, der Teil für mehr FPS, läuft jetzt auch auf Minecraft 1.20.1 und 1.19.4</li>
+        </ul></details>
+      <details data-v="1.20.3"><summary><b>1.20.3</b> <span>Minecraft 1.20.1 und 1.19.4</span> <time></time></summary>
+        <ul>
+          <li>Lumen Client läuft jetzt auch auf Minecraft 1.20.1 und 1.19.4, mit Menü, Anzeigen, Cosmetics, Emotes und Himmel</li>
+          <li>Im kleinen Fenster ist „Quit Game“ im Hauptmenü nicht mehr abgeschnitten</li>
+        </ul></details>
+      <details data-v="1.20.2"><summary><b>1.20.2</b> <span>Einstellungen mitnehmen</span> <time></time></summary>
+        <ul>
+          <li>Ein neues Profil kann die Einstellungen eines anderen Lumen-Profils übernehmen</li>
+          <li>Absturz behoben: Mit eingeschaltetem Partikel-Limiter konnte Feuerwerk das Spiel beenden</li>
+        </ul></details>
+      <details data-v="1.20.1"><summary><b>1.20.1</b> <span>Minecraft 26.1 und 26.2</span> <time></time></summary>
+        <ul>
+          <li>Lumen Client läuft jetzt auch auf Minecraft 26.1 und 26.2</li>
+          <li>Lumen wählt Mod-Versionen, die zusammenpassen</li>
+        </ul></details>
+      <details data-v="1.20.0"><summary><b>1.20.0</b> <span>Mehr Tempo für schwache PCs</span> <time></time></summary>
+        <ul>
+          <li>World Resolution zeichnet die Welt mit weniger Bildpunkten, solange FPS fehlen; Hand, Anzeigen und Menüs bleiben scharf</li>
+          <li>Tierfarmen, Item-Haufen, Partikel und Regen kosten weniger</li>
+          <li>Weniger Ruckler beim Erkunden auf schwachen Prozessoren</li>
+        </ul></details>
+      <details data-v="1.19.1"><summary><b>1.19.1</b> <span>Welten und Bilder im Profil</span> <time></time></summary>
+        <ul>
+          <li>Welten und Bilder öffnest du jetzt über die Profilkarte, und die Seitenleiste ist aufgeräumter</li>
+        </ul></details>
+      <details data-v="1.19.0"><summary><b>1.19.0</b> <span>Welten, Screenshots, Tageszähler</span> <time></time></summary>
+        <ul>
+          <li>Profile auf eine andere Minecraft-Version umziehen, kopieren oder auf den Desktop legen</li>
+          <li>Welten verwalten: umbenennen, kopieren, importieren und sichern</li>
+          <li>Alle Screenshots an einem Ort</li>
+          <li>Die Startseite zeigt, ob deine Server online sind</li>
+          <li>Im Spiel: Tageszähler, Stoppuhr und Timer, Lichtlevel</li>
+          <li>Stream-Zähler schreiben Tode, Kills und Spielzeit in Textdateien für OBS</li>
+        </ul></details>
+      <details data-v="1.18.4"><summary><b>1.18.4</b> <span>Sicherheits-Update</span> <time></time></summary>
+        <ul>
+          <li>Modpacks und Mods werden vor der Installation strenger geprüft</li>
+          <li>Exportierte Modpacks enthalten keine Freunde, Orte oder Anmeldungen mehr</li>
+          <li>Deine Anmeldung steht nicht mehr in Protokollen und Absturzdateien</li>
+        </ul></details>
+      <details data-v="1.18.3"><summary><b>1.18.3</b> <span>Download-Knopf in Discord</span> <time></time></summary>
+        <ul>
+          <li>Der Discord-Status hat einen Knopf, der deine Freunde auf diese Seite führt</li>
+        </ul></details>
+      <details data-v="1.18.2"><summary><b>1.18.2</b> <span>Discord-Status</span> <time></time></summary>
+        <ul>
+          <li>Discord kann anzeigen, dass du mit Lumen spielst und auf welcher Minecraft-Version</li>
+        </ul></details>
+      <details data-v="1.18.1"><summary><b>1.18.1</b> <span>Todes-Info und Welt-Backups</span> <time></time></summary>
+        <ul>
+          <li>Die Todes-Info zeigt, wo und wie du gestorben bist und was du dabeihattest</li>
+          <li>Automatische Welt-Backups und Spielzeit, beides nur, wenn du es einschaltest</li>
+        </ul></details>
+      <details data-v="1.18.0"><summary><b>1.18.0</b> <span>Minimap und Twitch-Chat</span> <time></time></summary>
+        <ul>
+          <li>Lumen meldet neue Versionen und installiert sie auf Klick</li>
+          <li>Blockumrandung mit eigener Farbe und Dicke</li>
+          <li>Twitch-Chat im Spiel</li>
+          <li>Minimap</li>
+          <li>High Five, Gruppentanz und La Ola</li>
+          <li>Emote-Rad zum Selbstbelegen</li>
+        </ul></details>
     </div>
   </section>
 
@@ -235,7 +319,7 @@
       <details><summary>Kostet Lumen etwas?</summary><p>Nein. Auch die Extras von Lumen+ sind während der Beta kostenlos. Minecraft: Java Edition musst du selbst besitzen.</p></details>
       <details id="warnung"><summary>Warum warnt Windows vor der Datei?</summary><p>Windows warnt bei Programmen ohne gekauftes Zertifikat, die noch wenige Leute geladen haben. Lumen hat keins. Lade die Datei nur über diese Seite oder direkt von GitHub, dann weißt du, woher sie kommt.</p></details>
       <details><summary>Sieht Lumen mein Passwort?</summary><p>Nein. Du meldest dich in deinem Browser auf der Seite von Microsoft an. Lumen bekommt danach nur einen Zugang für Minecraft und bewahrt ihn in der Windows-Anmeldeinformationsverwaltung auf.</p></details>
-      <details><summary>Darf ich Lumen auf jedem Server benutzen?</summary><p>Das legt jeder Server selbst fest. Freelook, die Höhlenansicht der Minimap oder Punkte für Spieler und Mobs sind auf manchen Servern verboten. Lies die Regeln und lass solche Mods im Zweifel aus.</p></details>
+      <details><summary>Darf ich Lumen auf jedem Server benutzen?</summary><p>Das legt jeder Server selbst fest. Freelook, die Höhlenansicht der Minimap oder Punkte für Spieler und Mobs sind auf manchen Servern verboten. Lies die Regeln und lass solche Funktionen im Zweifel aus.</p></details>
       <details><summary>Wie bekomme ich Updates?</summary><p>Der Launcher schaut selbst nach und fragt dich dann. Du kannst auch in den Einstellungen unter „Über“ auf „Nach Updates suchen“ klicken.</p></details>
       <details><summary>Was speichert diese Webseite über mich?</summary><p>Sie setzt keine Cookies und zählt keine Besucher. Dein Browser merkt sich nur die gewählte Sprache, das bleibt auf deinem Gerät. Damit hier die neueste Version steht, fragt dein Browser bei GitHub nach. GitHub sieht dabei deine IP-Adresse, genau wie beim Herunterladen.</p></details>
     </div>

@@ -89,10 +89,8 @@ section { padding-top: clamp(72px, 10vw, 128px); }
 .mods { display: grid; grid-template-columns: 210px 1fr; gap: 28px 56px; margin-top: 40px; align-items: start; }
 .gruppen { display: flex; flex-direction: column; }
 .gruppen button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px; cursor: pointer; padding: 10px 14px; border-radius: 4px; font-weight: 550; }
-.gruppen button span { color: var(--leise); font-weight: 400; font-variant-numeric: tabular-nums; }
 .gruppen button:hover { background: var(--stufe); }
 .gruppen button[aria-selected=true] { background: var(--lampe); color: #1d1a10; }
-.gruppen button[aria-selected=true] span { color: #5c4d1f; }
 .gruppen button:focus-visible { outline: 3px solid var(--lampe); outline-offset: 2px; }
 .liste { columns: 2; column-gap: 48px; list-style: none; padding: 0; min-height: 41rem; }
 .liste li { break-inside: avoid; padding: 0 0 14px; line-height: 1.4; }
@@ -133,10 +131,14 @@ section { padding-top: clamp(72px, 10vw, 128px); }
 .installieren > .leise { margin-top: 20px; max-width: 42em; }
 
 .neben { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; }
-.neben ul { padding-left: 1.15em; }
-.neben li { padding: 3px 0; }
-.neben li::marker { color: var(--lampe); }
-#neu p { margin-top: 18px; }
+#neu p { margin-top: 14px; }
+#verlauf summary { display: grid; grid-template-columns: 4.6em 1fr auto; gap: 0 14px; align-items: baseline; }
+#verlauf summary b { font-weight: 750; font-variant-numeric: tabular-nums; }
+#verlauf summary span { font-weight: 550; }
+#verlauf time { color: var(--leise); font-weight: 400; font-size: .93rem; }
+#verlauf ul { margin: 0; padding: 0 36px 20px calc(4.6em + 14px + 1.1em); max-width: 46em; color: var(--leise); }
+#verlauf li { padding: 3px 0; }
+#verlauf li::marker { color: var(--lampe); }
 details { border-bottom: 1px solid var(--linie); }
 details:first-child { border-top: 1px solid var(--linie); }
 summary { cursor: pointer; font-weight: 600; padding: 16px 36px 16px 0; position: relative; list-style: none; }
@@ -162,7 +164,8 @@ footer p { max-width: 52em; }
 @media (max-width: 620px) {
   .liste { columns: 1; }
   header { flex-wrap: wrap; padding-top: 14px; }
-  nav { order: 3; width: 100%; justify-content: space-between; font-size: .95rem; }
+  nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 18px; font-size: .95rem; }
+  nav a { padding: 5px 0; }
   .ansage { margin-top: 18px; }
   .tipp { left: var(--rand); right: auto; }
   .hero { height: 780px; }
@@ -171,6 +174,9 @@ footer p { max-width: 52em; }
   .karte { width: 104px; height: 104px; }
   .koord { grid-template-columns: auto; }
   .koord [data-biom] { grid-column: auto; }
+  #verlauf summary { grid-template-columns: 3.6em 1fr; }
+  #verlauf time { grid-column: 2; }
+  #verlauf ul { padding: 0 12px 20px 1.15em; }
   .fps { top: auto; left: auto; right: 14px; bottom: 150px; margin: 0; flex-direction: column; gap: 0; }
   .tasten { top: 134px; }
   .chat { font-size: .86rem; }
