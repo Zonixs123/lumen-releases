@@ -45,7 +45,7 @@
   <div class="ansage" id="ansage">
     <h1>Minecraft mit den Extras, die du willst.</h1>
     <p>Lumen ist ein kostenloser Launcher für Minecraft: Java Edition. Im Spiel drückst du Rechts-Shift und schaltest an, was dir gefällt. Minecraft ohne alles oder mit deinen eigenen Mods geht auch.</p>
-    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.20.6</span> herunterladen</a>
+    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.21.0</span> herunterladen</a>
     <small>Für Windows 10 und 11, <span data-groesse>8 MB</span></small>
   </div>
   <p class="tipp" id="tipp">Klick in die Landschaft und setz eine Lampe.</p>
@@ -124,7 +124,7 @@
         <li><b>Keine Dunkelheit</b><span>Der Warden macht dein Bild nicht dunkel</span></li>
         <li><b>Blockumrandung</b><span>Farbe und Dicke des Rahmens um Blöcke</span></li>
         <li><b>Item Physics</b><span>Items trudeln und bleiben flach liegen</span></li>
-        <li><b>Item Size</b><span>Kleinere oder größere Items in der Hand</span></li>
+        <li><b>Item Size &amp; Hand</b><span>Kleinere oder größere Items in der Hand</span></li>
         <li><b>Arrow Trail</b><span>Partikel folgen deinen Pfeilen</span></li>
         <li><b>Rüstung ausblenden</b><span>Rüstung unsichtbar machen</span></li>
         <li><b>Lichtlevel</b><span>Zeigt, wo Monster spawnen können</span></li>
@@ -152,6 +152,7 @@
         <li><b>Inventar-Suche</b><span>Suchfeld in Kisten und Inventar</span></li>
         <li><b>Shulker-Vorschau</b><span>In Shulkerkisten schauen, ohne sie zu öffnen</span></li>
         <li><b>Chat-Zeitstempel</b><span>Uhrzeit vor jeder Chatnachricht</span></li>
+        <li><b>Besserer Chat</b><span>Gesichter, Suche und Kopieren</span></li>
         <li><b>Stream-Zähler</b><span>Tode, Kills und mehr als Textdateien für OBS</span></li>
         <li><b>Eigenes Hauptmenü</b><span>Titelbildschirm im Lumen-Look</span></li>
       </ul>
@@ -190,7 +191,7 @@
     </div>
     <div>
       <h2>Cosmetics und Emotes</h2>
-      <p>Flügel, Capes, Bandanas und Katzen für die Schulter, dazu 13 Emotes für dein eigenes Emote-Rad. Dreh die Figur und probier die Flügel an.</p>
+      <p>Flügel, Capes, Bandanas und Haustiere für die Schulter, dazu 13 Emotes für dein eigenes Emote-Rad. Dreh die Figur und probier die Flügel an.</p>
       <h3 id="fl">Flügel</h3>
       <div class="auswahl" id="fluegel" role="group" aria-labelledby="fl"></div>
       <h3 id="em">Emotes</h3>
@@ -222,14 +223,26 @@
       <li><h3>Starten</h3><p>Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“. Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Warum das so ist, steht <a href="#warnung">bei den Fragen</a>.</p></li>
       <li><h3>Anmelden und spielen</h3><p>Melde dich mit dem Microsoft-Konto an, dem Minecraft gehört. Leg ein Profil vom Typ „Lumen Client“ an und klick auf „Spielen“.</p></li>
     </ol>
-    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.20.6</span> herunterladen</a>
+    <a class="knopf" data-download href="https://github.com/Zonixs123/lumen-releases/releases/latest">Lumen <span data-version>1.21.0</span> herunterladen</a>
     <p class="leise">Du brauchst Windows 10 oder 11 und Minecraft: Java Edition. Der Launcher startet auch ältere Minecraft-Versionen, das Lumen-Menü gibt es für 26.4, 26.3, 26.2, 26.1, 1.21.11, 1.20.1 und 1.19.4.</p>
   </section>
 
   <section id="neu" class="neben">
     <div><h2>Versionsverlauf</h2><p class="leise">Was sich seit 1.18.0 geändert hat, das Neueste zuerst.</p><p><a id="alle" href="https://github.com/Zonixs123/lumen-releases/releases">Alle Downloads auf GitHub</a></p></div>
     <div id="verlauf">
-      <details data-v="1.20.6" open><summary><b>1.20.6</b> <span>Item Size</span> <time></time></summary>
+      <details data-v="1.21.0" open><summary><b>1.21.0</b> <span>Drei neue Sets und großes Lumen+-Update</span> <time></time></summary>
+        <ul>
+          <li>Drei neue Sets mit Flügeln, Cape und Bandana: Ivory Angel, Copper Clockwork mit drehenden Zahnrädern und Lush Grove</li>
+          <li>Neue Haustiere für die Schulter: Papagei, Fuchs, Biene, Frosch und Hilfsgeist. Sie schlafen ein und erschrecken sich</li>
+          <li>Outfits: ganze Looks speichern und mit einer Taste wechseln</li>
+          <li>Twitch-Alerts mit Feuerwerk für Subs, Raids und Bits, dazu Abstimmungen, bei denen dein Chat entscheidet</li>
+          <li>Clips speichern sich von selbst, wenn du stirbst, einen Spieler besiegst oder ein Totem benutzt</li>
+          <li>Kill-Effekte, Auren in neuen Formen und ein Namen-Editor mit bis zu sechs Farben</li>
+          <li>Der Streamer-Modus kann die Namen anderer Spieler ersetzen und versteckt /seed</li>
+          <li>Besserer Chat: Gesichter, Suche und Kopieren per Rechtsklick</li>
+          <li>HUD-Vorlagen, und du kannst deine Hand verschieben und ihren Schlag beruhigen</li>
+        </ul></details>
+      <details data-v="1.20.6"><summary><b>1.20.6</b> <span>Item Size</span> <time></time></summary>
         <ul>
           <li>Neu im Spiel: Item Size zeichnet die Items in deiner Hand kleiner, damit sie weniger vom Bild verdecken</li>
           <li>Jedes einzelne Item kann eine eigene Größe haben, von 10 bis 400 Prozent</li>
